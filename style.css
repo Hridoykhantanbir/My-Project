@@ -1,0 +1,100 @@
+:root{
+  --bg: #8a7c7c;
+  --muted: #6b7280;
+  --accent: linear-gradient(135deg,#66d9ff 0%,#7cc8ff 100%);
+  --primary:#000000;
+  --card:#fbfdff;
+  --radius:14px;
+  --container:1100px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#ffffff, #ffd5d5);color:var(--primary);line-height:1.5}
+.container{max-width:var(--container);margin:0 auto;padding:24px}
+
+/* Header */
+
+.site-header{
+  color: black;
+  background: linear-gradient( rgb(255, 214, 214), rgb(252, 232, 232) , rgb(252, 255, 252),rgb(221, 221, 221) );
+  position:sticky;top:0;
+  z-index:40;
+  border-bottom:1px solid #00da1d}
+
+
+
+.nav-wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;color:#0686d5;text-decoration:none;font-size:20px}
+.main-nav{display:flex;gap:16px}
+.main-nav a{text-decoration:none;color:var(--muted);padding:10px 8px;border-radius:8px}
+.main-nav a:hover{color:var(--primary);background-image: linear-gradient(45deg, #cb80ff, #9d25ff, #099bd4, #bffd11);}
+.menu-btn{display:none;background:none;border:0;font-size:18px}
+
+/* Hero */
+.hero{padding:48px 0}
+.hero-inner{display:flex;gap:32px;align-items:center}
+.hero-text h1{font-size:34px;margin:0}
+.hero-text h1 span{background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-text p{color:var(--muted);margin-top:12px}
+.btn{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;background:#0b69a3;color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid #dbeafe;color:var(--primary)}
+.hero-image img{width:100%;max-width:420px;border-radius:12px;box-shadow:0 8px 30px rgba(12,40,60,0.08)}
+
+/* About */
+.about{padding:40px 0}
+.about-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}
+.info-list{list-style:none;padding:0;margin-top:12px}
+.info-list li{color:var(--muted);margin-bottom:6px}
+
+/* Services */
+.services{padding:40px 0;background:#fbfdff}
+.cards{display:flex;gap:18px}
+.card{background:var(--card);padding:18px;border-radius:12px;flex:1;text-align:center;box-shadow:0 6px 18px rgba(12,40,60,0.04)}
+.card i{color:#000000;margin-bottom:8px}
+.card h3{margin:8px 0}
+
+/* Portfolio */
+.portfolio{padding:40px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.work{background:#fff;border-radius:10px;overflow:hidden;text-align:center}
+.work img{width:100%;height:160px;object-fit:cover}
+.work h4{margin:10px;color:var(--muted)}
+
+/* Pricing */
+.pricing{padding:40px 0;background:#f8fbff}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price-card{background:#fff;padding:20px;border-radius:12px;text-align:center;box-shadow:0 8px 30px rgba(12,40,60,0.04)}
+.price-card.featured{transform:translateY(-8px);border:2px solid rgba(11,105,163,0.08)}
+.price{font-size:28px;margin:8px 0}
+
+/* Contact */
+.contact{padding:40px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+.contact-form label{display:block;margin-bottom:12px}
+.contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8}
+.contact-info p{margin:8px 0;color:var(--muted)}
+
+/* Footer */ 
+
+.site-footer{border-top:1PX solid #000307;padding:20px 0;margin-top:40px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+.socials a{margin-left:8px;text-decoration:none;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .main-nav{display:none}
+  .menu-btn{display:block}
+  .main-nav.open{display:flex;position:absolute;right:20px;top:64px;background:#1d1414;padding:12px;border-radius:10px;box-shadow:0 8px 30px rgba(12,40,60,0.08);flex-direction:column}
+  .hero-inner{flex-direction:column}
+  .grid{grid-template-columns:1fr}
+}
+
+/* Small helpers */
+h2{font-size:22px;margin-bottom:18px}
